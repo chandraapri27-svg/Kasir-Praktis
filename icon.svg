@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Ktis - Kasir Praktis</title><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24397a"/><stop offset="1" stop-color="#0a1230"/></linearGradient>
+<linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="396"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffaa00"/></linearGradient>
+<clipPath id="cp"><rect x="0" y="116" width="512" height="280"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#bg)"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/><g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+<g clip-path="url(#cp)" stroke="url(#au)" stroke-width="46" fill="none"><path d="M230 256 L403 62"/><path d="M230 256 L403 450"/></g>
+<g fill="#ffffff"><rect x="120" y="116" width="44" height="280" rx="5"/><rect x="178" y="116" width="16" height="280" rx="4"/><rect x="208" y="116" width="44" height="280" rx="5"/></g></g></svg>
