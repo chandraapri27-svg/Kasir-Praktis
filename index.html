@@ -5,9 +5,9 @@
 <title>Ktis - Kasir Praktis</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14213d">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 :root{--ink:#14213d;--bg:#f6f7fb;--card:#fff;--tag:#ffd400;--up:#c62828;--down:#1b7f3b;--mut:#5b6478;--line:#dfe3ee;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--ink:#e8ecf8;--bg:#0f1523;--card:#1a2236;--mut:#9aa5c0;--line:#2b3550;--up:#ff6b6b;--down:#4cd07d}}
@@ -25,7 +25,7 @@ h2{margin:6px 0 10px;font-size:20px}
 .btn.tag{background:var(--tag);color:#14213d}.btn.bad{background:var(--up);color:#fff}
 .btn:disabled{opacity:.4}
 .row{display:flex;gap:8px}.row>*{flex:1}
-input,textarea{width:100%;font:16px system-ui;padding:13px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input,textarea,select{width:100%;font:16px system-ui;padding:13px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 .cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
 .cam video{width:100%;height:100%;object-fit:cover}
@@ -59,11 +59,67 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .chip{display:inline-flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin-top:10px;padding:6px 12px;border-radius:999px;font-size:14px}
 .chip.up{background:rgba(198,40,40,.12)}.chip.down{background:rgba(27,127,59,.12)}.chip span{color:var(--mut)}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}.brand img{border-radius:10px}.brand b{display:block;font:800 20px/1.1 system-ui}.brand span{font-size:12px;color:var(--mut)}
+
+#gate{position:fixed;inset:0;z-index:60;overflow-y:auto;color:#fff;background:radial-gradient(900px 520px at 50% -8%,#2c4392 0%,rgba(44,67,146,0) 62%),radial-gradient(700px 480px at 105% 105%,rgba(255,190,0,.16),rgba(255,190,0,0) 60%),linear-gradient(180deg,#0f1a3e,#060c20);transition:opacity .45s,transform .45s}
+#gate.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.g-bars{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px,rgba(255,255,255,.04) 9px 10px,transparent 10px 24px);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 65%);mask-image:linear-gradient(180deg,#000 0,transparent 65%);animation:drift 24s linear infinite}
+@keyframes drift{to{background-position:240px 0}}
+.g-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;text-align:center}
+.g-logo{width:132px;height:132px;filter:drop-shadow(0 18px 40px rgba(255,184,0,.28));animation:pop .8s cubic-bezier(.2,.9,.25,1.1) both}
+.g-logo svg{width:100%;height:100%;display:block}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
+.g-logo .b{transform-box:fill-box;transform-origin:50% 100%;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.g-logo .b2{animation-delay:.12s}.g-logo .b3{animation-delay:.24s}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.g-logo .arm{stroke-dasharray:270;animation:draw .7s .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:270}to{stroke-dashoffset:0}}
+.g-scan{filter:drop-shadow(0 0 8px #ffe45c);animation:scan 1.1s 1.1s ease-in-out both}
+@keyframes scan{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}85%{opacity:.95}100%{opacity:0;transform:translateY(280px)}}
+.g-word{width:min(58vw,230px);height:auto;margin-top:22px;animation:up .7s 1s both}
+.g-tag{margin-top:6px;padding-left:.42em;font:600 13px system-ui;letter-spacing:.42em;text-transform:uppercase;color:#ffd84d;animation:up .7s 1.15s both}
+.g-sub{margin-top:10px;font:500 15px/1.4 system-ui;color:rgba(255,255,255,.72);animation:up .7s 1.3s both}
+.g-card{width:100%;margin-top:26px;padding:16px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left;animation:up .8s 1.45s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.g-lab{font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 2px 8px}
+.g-store,.g-it{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:600 17px system-ui;text-align:left}
+.g-it{margin-top:6px;font-size:16px}.g-it.on{border-color:#ffd400}
+.av{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe45c,#ffaa00);color:#14213d;font:800 18px system-ui}
+#gate .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-go{position:relative;overflow:hidden;width:100%;margin-top:12px;height:58px;border:0;border-radius:16px;font:800 18px system-ui;color:#14213d;background:linear-gradient(135deg,#ffe45c,#ffb000);box-shadow:0 10px 30px rgba(255,176,0,.35)}
+.g-go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.2s 2.2s infinite}
+@keyframes shine{to{left:130%}}
+.g-new{width:100%;margin-top:6px;padding:12px;border:0;background:none;color:rgba(255,255,255,.75);font:600 15px system-ui}
+.g-foot{margin-top:18px;font:500 12px system-ui;color:rgba(255,255,255,.45);animation:up .8s 1.7s both}
+@media (prefers-reduced-motion:reduce){#gate,#gate *{animation:none!important;transition:none!important}}
+.paper{background:#fff;color:#111;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:12px;border-radius:8px;white-space:pre;overflow:auto;max-height:28vh;text-align:left;margin:10px auto 0;width:fit-content;max-width:100%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000;background:#fff}#printArea pre{font:12px/1.3 monospace;margin:0;white-space:pre}@page{margin:2mm}}
 </style>
 </head>
 <body>
+<div id="gate">
+<div class="g-bars"></div>
+<div class="g-wrap">
+  <div class="g-logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24397a"/><stop offset="1" stop-color="#0a1230"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="396"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffaa00"/></linearGradient><clipPath id="g3"><rect x="0" y="116" width="512" height="280"/></clipPath></defs>
+  <rect width="512" height="512" rx="116" fill="url(#g1)"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+  <g clip-path="url(#g3)" stroke="url(#g2)" stroke-width="46" fill="none"><path class="arm" d="M230 256 L403 62"/><path class="arm" d="M230 256 L403 450"/></g>
+  <g fill="#fff"><rect class="b b1" x="120" y="116" width="44" height="280" rx="5"/><rect class="b b2" x="178" y="116" width="16" height="280" rx="4"/><rect class="b b3" x="208" y="116" width="44" height="280" rx="5"/></g>
+  <rect class="g-scan" x="96" y="112" width="320" height="6" rx="3" fill="#ffe45c" opacity="0"/></svg></div>
+  <svg class="g-word" viewBox="0 0 366 170" role="img" aria-label="Ktis"><path d="M89.11 150.0 44.27 91.1V150.0H11.78V16.620000000000005H44.27V75.14L88.73 16.620000000000005H126.92L75.24 81.98L128.82 150.0ZM201.3 122.45V150.0H184.77Q167.10000000000002 150.0 157.22000000000003 141.35500000000002Q147.34 132.71 147.34 113.14V70.96H134.42000000000002V43.980000000000004H147.34V18.139999999999986H179.83V43.980000000000004H201.11V70.96H179.83V113.52Q179.83 118.27 182.11 120.36Q184.39000000000001 122.45 189.71 122.45ZM214.31 15.47999999999999Q214.31 7.8799999999999955 219.725 2.844999999999999Q225.14 -2.1899999999999977 233.69 -2.1899999999999977Q242.05 -2.1899999999999977 247.465 2.844999999999999Q252.88 7.8799999999999955 252.88 15.47999999999999Q252.88 22.89 247.465 27.924999999999997Q242.05 32.959999999999994 233.69 32.959999999999994Q225.14 32.959999999999994 219.725 27.924999999999997Q214.31 22.89 214.31 15.47999999999999ZM249.84 43.980000000000004V150.0H217.35V43.980000000000004ZM265.7 115.22999999999999H297.81Q298.38 120.74 302.94 124.16Q307.5 127.58 314.15 127.58Q320.23 127.58 323.555 125.205Q326.88 122.83 326.88 119.03Q326.88 114.47 322.13 112.285Q317.38 110.1 306.74 107.44Q295.34000000000003 104.78 287.74 101.83500000000001Q280.14 98.89 274.63 92.525Q269.12 86.16 269.12 75.33Q269.12 66.21 274.155 58.705Q279.19 51.2 288.975 46.83Q298.76 42.459999999999994 312.25 42.459999999999994Q332.2 42.459999999999994 343.695 52.339999999999996Q355.19 62.22 356.9 78.56H326.88Q326.12 73.05 322.03499999999997 69.82Q317.95 66.59 311.3 66.59Q305.6 66.59 302.56 68.775Q299.52 70.96 299.52 74.76Q299.52 79.32 304.365 81.6Q309.21000000000004 83.88 319.47 86.16Q331.25 89.2 338.65999999999997 92.14500000000001Q346.07 95.09 351.67499999999995 101.64500000000001Q357.28 108.2 357.47 119.22Q357.47 128.53 352.245 135.845Q347.02 143.16 337.235 147.34Q327.45 151.52 314.53000000000003 151.52Q300.66 151.52 289.83000000000004 146.77Q279.0 142.02 272.73 133.755Q266.46 125.49 265.7 115.22999999999999Z" fill="#fff"/></svg>
+  <div class="g-tag">Kasir Praktis</div>
+  <div class="g-sub">Solusi kasir praktis untuk usaha anda.</div>
+  <div class="g-card">
+    <div class="g-lab">Toko kamu</div>
+    <button class="g-store" id="gStore"><span class="av"></span><span class="nm"></span><span style="opacity:.6">▾</span></button>
+    <div id="gList" hidden></div>
+    <button class="g-go" id="gGo">Masuk ke Toko →</button>
+    <button class="g-new" id="gNew">+ Daftarkan toko baru</button>
+  </div>
+  <div class="g-foot">🔒 Data tersimpan aman di perangkat ini · v1.4</div>
+</div>
+</div>
 <main>
-<div class="brand"><img src="icon.svg" alt="" width="38" height="38"><div><b>Ktis</b><span>Kasir Praktis</span></div></div>
+<div class="brand"><img src="/icon.svg" alt="" width="38" height="38"><div><b>Ktis</b><span>Kasir Praktis</span></div></div>
 <button class="btn alt" id="tk" style="width:100%;margin-bottom:8px;text-align:left"></button>
 <div id="warn"></div>
 <section id="s-scan" class="on">
@@ -88,13 +144,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <h2>Cari Produk</h2><input id="q" type="search" placeholder="Nama, catatan, atau kode…"><div id="list"></div>
   <button class="btn tag" id="add" style="width:100%;margin-top:8px">+ Produk Baru</button>
 </section>
-<section id="s-riw"><h2>Riwayat Harga Terbaru</h2><div id="gh"></div></section>
+<section id="s-riw"><div class="seg" id="rseg"><button class="btn alt on" data-r="h">Perubahan harga</button><button class="btn alt" data-r="t">Transaksi</button></div><div id="gh"></div><div id="th" hidden></div></section>
 <section id="s-set">
   <h2>Pengaturan & Backup</h2>
   <div id="stat" class="mut"></div>
   <div class="row" style="margin:12px 0"><button class="btn" id="exp">Backup (unduh)</button><button class="btn alt" id="imp">Pulihkan</button></div>
   <input type="file" id="impf" accept=".json,application/json" hidden>
   <div class="row"><button class="btn alt" id="pinb">Atur PIN</button><button class="btn alt" id="seed">Muat data contoh</button></div>
+  <button class="btn alt" id="rsBtn" style="width:100%;margin-top:8px">🖨 Pengaturan struk &amp; printer</button>
   <button class="btn bad" id="wipe" style="width:100%;margin-top:12px">Hapus semua data</button>
   <p class="mut">Data tersimpan hanya di HP ini. Backup rutin ke WhatsApp/Drive. Menghapus data browser = data hilang.</p>
 </section>
@@ -103,11 +160,26 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 <dialog id="dView"></dialog>
 <dialog id="dChg"></dialog>
+<dialog id="dTrx"></dialog>
+<dialog id="dRs">
+  <h2>Pengaturan struk & printer</h2>
+  <label>Nama usaha di struk</label><input id="rsName" maxlength="40">
+  <label>Alamat</label><input id="rsAddr" maxlength="80">
+  <label>Telepon / WA</label><input id="rsTel" maxlength="20" inputmode="tel">
+  <label>Pesan penutup</label><input id="rsFoot" maxlength="60">
+  <label>Lebar kertas</label><select id="rsW"><option value="31">58 mm (umum)</option><option value="47">80 mm</option></select>
+  <label>Cara cetak</label>
+  <select id="rsM"><option value="">— pilih cara cetak —</option><option value="rawbt">Aplikasi RawBT (paling cocok: Bluetooth &amp; USB, semua merk)</option><option value="bt">Bluetooth langsung (printer BLE)</option><option value="usb">Kabel USB langsung (OTG)</option><option value="sys">Cetak biasa (printer terpasang di HP)</option></select>
+  <div class="mut" id="rsHelp" style="margin-top:6px"></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="rsBr" style="width:auto"> Tampilkan "Ktis - Kasir Praktis" di struk</label>
+  <div class="row" style="margin-top:14px"><button class="btn alt" id="rsX">Batal</button><button class="btn alt" id="rsTest">Tes cetak</button><button class="btn tag" id="rsSave">Simpan</button></div>
+</dialog>
 
 <dialog id="dTk">
   <h2>Pilih toko</h2><div id="tkList"></div>
   <button class="btn tag" id="tkAdd" style="width:100%;margin:8px 0">+ Toko baru</button>
   <div class="row"><button class="btn alt" id="tkRen">Ganti nama</button><button class="btn alt" id="tkX">Tutup</button></div>
+  <button class="btn alt" id="tkOut" style="width:100%;margin-top:10px">Keluar ke layar awal</button>
   <button class="btn bad" id="tkDel" style="width:100%;margin-top:10px">Hapus toko aktif</button>
   <p class="mut">Setiap toko punya produk, harga, riwayat, keranjang, dan PIN sendiri-sendiri di perangkat ini.</p>
 </dialog>
@@ -139,6 +211,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="row"><button class="btn alt" id="kX">Batal</button><button class="btn" id="kOk">OK</button></div>
 </dialog>
 
+<div id="printArea"><pre></pre></div>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -151,6 +224,7 @@ const toast=(m)=>{const d=document.createElement("div");d.textContent=m;d.style.
 
 /* ---------- IndexedDB ---------- */
 /* Multi-toko: tiap toko = 1 database IndexedDB terpisah. Toko pertama memakai nama lama "cekharga". */
+let entered=false;
 let TK=null,ACT=null;
 try{TK=JSON.parse(localStorage.getItem("ch_tokos"));ACT=localStorage.getItem("ch_active")}catch{}
 if(!Array.isArray(TK)||!TK.length)TK=[{id:"default",name:"Toko Saya"}];
@@ -158,14 +232,19 @@ if(!TK.some(t=>t.id===ACT))ACT=TK[0].id;
 const saveTK=()=>{try{localStorage.setItem("ch_tokos",JSON.stringify(TK));localStorage.setItem("ch_active",ACT)}catch{}};
 saveTK();
 const dbName=ACT==="default"?"cekharga":"cekharga-"+ACT;
-const dbp=new Promise((res,rej)=>{const r=indexedDB.open(dbName,1);
-  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("p",{keyPath:"code"});const h=d.createObjectStore("h",{keyPath:"id",autoIncrement:true});h.createIndex("code","code");d.createObjectStore("m",{keyPath:"k"})};
+const dbp=new Promise((res,rej)=>{const r=indexedDB.open(dbName,2);
+  r.onupgradeneeded=()=>{const d=r.result;
+    if(!d.objectStoreNames.contains("p"))d.createObjectStore("p",{keyPath:"code"});
+    if(!d.objectStoreNames.contains("h")){const h=d.createObjectStore("h",{keyPath:"id",autoIncrement:true});h.createIndex("code","code")}
+    if(!d.objectStoreNames.contains("m"))d.createObjectStore("m",{keyPath:"k"});
+    if(!d.objectStoreNames.contains("t"))d.createObjectStore("t",{keyPath:"id",autoIncrement:true})};
   r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const rq=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 const S=async(n,m="readonly")=>(await dbp).transaction(n,m).objectStore(n);
 const getP=async c=>rq((await S("p")).get(c));
 const allP=async()=>rq((await S("p")).getAll());
 const allH=async()=>rq((await S("h")).getAll());
+const allT=async()=>rq((await S("t")).getAll());
 const histOf=async c=>(await rq((await S("h")).index("code").getAll(c))).sort((a,b)=>b.ts-a.ts);
 const getM=async k=>(await rq((await S("m")).get(k)))?.v;
 const setM=async(k,v)=>rq((await S("m","readwrite")).put({k,v}));
@@ -219,7 +298,7 @@ $$("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
 let stream=null,track=null,torch=false,scanning=false,last={c:"",t:0},zx=null,lock=false;
 const vid=$("#vid");
 async function startCam(){
-  if(stream||lock)return;
+  if(!entered||stream||lock)return;
   if(!navigator.mediaDevices?.getUserMedia){$("#cmsg").textContent="Kamera tidak tersedia. Pakai input manual.";return}
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -317,7 +396,15 @@ async function renderList(){
   L.innerHTML=a.length?a.slice(0,200).map(p=>`<button class="item" data-c="${esc(p.code)}">${p.photo?`<img src="${url(p.photo)}" alt="">`:`<div class="ph"></div>`}<div class="t"><b>${esc(p.name)}</b><span class="mut">${esc(p.note||p.code)}</span></div><span class="pr">${rp(p.price)}</span></button>`).join(""):`<p class="mut">${q?"Tidak ditemukan.":"Katalog masih kosong. Tambah produk, atau muat data contoh di tab Backup."}</p>`;
   $$("#list .item").forEach(b=>b.onclick=()=>openView(b.dataset.c))}
 $("#q").oninput=renderList;
+let rmode="h";
+$$("#rseg button").forEach(b=>b.onclick=()=>{rmode=b.dataset.r;renderGH()});
+async function renderTrx(){
+  const a=(await allT()).sort((x,y)=>y.ts-x.ts).slice(0,100);
+  $("#th").innerHTML=a.length?a.map(t=>`<button class="item" data-i="${t.id}"><div class="t"><b>${esc(t.no)}</b><span class="mut">${new Date(t.ts).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} • ${t.items.reduce((n,i)=>n+i.qty,0)} barang</span></div><b class="pr">${rp(t.total)}</b></button>`).join(""):`<p class="mut">Belum ada transaksi. Struk tersimpan setelah transaksi diselesaikan di mode Hitung belanja.</p>`;
+  $$("#th .item").forEach(b=>b.onclick=async()=>{const t=a.find(x=>x.id===+b.dataset.i);if(t)showReceipt(t,false)})}
 async function renderGH(){
+  $("#gh").hidden=rmode!=="h";$("#th").hidden=rmode!=="t";$$("#rseg button").forEach(b=>b.classList.toggle("on",b.dataset.r===rmode));
+  if(rmode==="t")return renderTrx();
   const [h,p]=await Promise.all([allH(),allP()]);const m=Object.fromEntries(p.map(x=>[x.code,x]));
   const a=h.filter(r=>r.old!==null).sort((x,y)=>y.ts-x.ts).slice(0,100);
   $("#gh").innerHTML=a.length?a.map(r=>`<button class="item" data-c="${esc(r.code)}"><div class="t"><b>${esc(m[r.code]?.name||r.code)}</b><span class="mut">${tgl(r.ts)} • ${rp(r.old)} → ${rp(r.new)}</span></div><b class="${r.diff>0?"up":"down"}">${r.diff>0?"▲":"▼"} ${sgn(r.diff)}</b></button>`).join(""):`<p class="mut">Belum ada perubahan harga.</p>`;
@@ -328,15 +415,16 @@ async function renderSet(){
   $("#stat").textContent=`Toko "${nm()}" • ${n} produk • Backup terakhir: ${lb?tgl(lb):"belum pernah"}${u}`}
 async function backupBanner(){
   const n=(await allP()).length,lb=await getM("lastBackup");
-  $("#warn").innerHTML=n&&(!lb||Date.now()-lb>7*864e5)?`<div class="warn">Sudah lebih dari 7 hari belum backup. Buka tab Backup → Backup (unduh).</div>`:""}
+  let since=await getM("since");if(!since){since=Date.now();await setM("since",since)}
+  $("#warn").innerHTML=n&&Date.now()-(lb||since)>7*864e5?`<div class="warn">Sudah lebih dari 7 hari belum backup. Buka tab Backup → Backup (unduh).</div>`:""}
 
 /* ---------- Backup / restore ---------- */
 const b2d=b=>new Promise(r=>{if(!b)return r(null);const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 const d2b=async u=>u?(await fetch(u)).blob():null;
 $("#exp").onclick=async()=>{
-  const p=await allP(),h=await allH();
+  const p=await allP(),h=await allH(),tr=await allT();
   const prods=[];for(const x of p)prods.push({...x,photo:await b2d(x.photo)});
-  const blob=new Blob([JSON.stringify({app:"cekharga",v:1,store:nm(),exported:Date.now(),products:prods,history:h})],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({app:"cekharga",v:1,store:nm(),exported:Date.now(),products:prods,history:h,trx:tr})],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`backup-${nm().replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${new Date().toISOString().slice(0,10)}.json`;a.click();
   await setM("lastBackup",Date.now());renderSet();backupBanner();toast("Backup diunduh")};
 $("#imp").onclick=async()=>{if(await auth())$("#impf").click()};
@@ -344,16 +432,18 @@ $("#impf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
   try{const j=JSON.parse(await f.text());if(j.app!=="cekharga"||!Array.isArray(j.products))throw 0;
     if(!confirm(`Pulihkan ${j.products.length} produk ke toko "${nm()}"? Produk dengan kode sama akan ditimpa.`))return;
     const ps=[];for(const x of j.products)ps.push({...x,photo:await d2b(x.photo)});
-    const d=await dbp,t=d.transaction(["p","h"],"readwrite");
+    const d=await dbp,t=d.transaction(["p","h","t"],"readwrite");
     ps.forEach(x=>t.objectStore("p").put(x));
     const have=new Set((await rq(t.objectStore("h").getAll())).map(r=>r.code+"|"+r.ts));
     (j.history||[]).forEach(r=>{if(!have.has(r.code+"|"+r.ts)){const{id,...o}=r;t.objectStore("h").add(o)}});
+    const haveT=new Set((await rq(t.objectStore("t").getAll())).map(r=>r.no));
+    (j.trx||[]).forEach(r=>{if(!haveT.has(r.no)){const{id,...o}=r;t.objectStore("t").add(o)}});
     t.oncomplete=()=>{toast("Data dipulihkan");renderSet();backupBanner()}}
   catch{toast("File backup tidak valid")}};
 $("#pinb").onclick=setPin;
 $("#wipe").onclick=async()=>{if(!(await auth()))return;
   if(prompt(`Ini menghapus SEMUA produk & riwayat toko "${nm()}". Ketik HAPUS untuk lanjut.`)!=="HAPUS")return;
-  const d=await dbp,t=d.transaction(["p","h"],"readwrite");t.objectStore("p").clear();t.objectStore("h").clear();t.oncomplete=()=>{toast("Semua data dihapus");renderSet();backupBanner()}};
+  const d=await dbp,t=d.transaction(["p","h","t"],"readwrite");t.objectStore("p").clear();t.objectStore("h").clear();t.objectStore("t").clear();t.oncomplete=()=>{toast("Semua data dihapus");renderSet();backupBanner()}};
 
 /* ---------- Data contoh ---------- */
 async function pic(emoji,c1){const c=document.createElement("canvas");c.width=c.height=320;const x=c.getContext("2d");
@@ -420,14 +510,18 @@ $("#cartPay").onclick=()=>{
   ${c?`<div class="pc"><div class="mut">Pecahan:</div>${pecahHTML(c)}</div>`:""}
   <div class="row"><button class="btn alt" id="cgX">Periksa lagi</button><button class="btn tag" id="cgOk">Sudah diberikan</button></div></div>`;
   $("#cgX").onclick=()=>d.close();
-  $("#cgOk").onclick=async()=>{cart=[];$("#paid").value="";await setM("cart",cart);d.close();renderCart();toast("Transaksi selesai")};
+  $("#cgOk").onclick=async()=>{
+    const P=Object.fromEntries((await allP()).map(p=>[p.code,p]));
+    const items=cart.filter(l=>P[l.code]).map(l=>({code:l.code,name:P[l.code].name,price:P[l.code].price,qty:l.qty}));
+    const trx=await saveTrx(items,paid);
+    cart=[];$("#paid").value="";await setM("cart",cart);d.close();renderCart();showReceipt(trx,true)};
   d.showModal()};
 $("#cartNew").onclick=async()=>{if(cart.length&&!confirm("Kosongkan keranjang dan mulai transaksi baru?"))return;cart=[];$("#paid").value="";await setM("cart",cart);renderCart()};
 
 /* ---------- Alat scan eksternal (USB/Bluetooth, mode keyboard) ---------- */
 let hb="",ht=0;
 document.addEventListener("keydown",e=>{
-  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!entered||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if($$("dialog[open]").some(d=>d.id!=="dView"))return;
   const n=Date.now();if(n-ht>80)hb="";ht=n;
   if(e.key==="Enter"){if(hb.length>=3){e.preventDefault();const c=hb;hb="";if(tab!=="scan")go("scan");scanned(c)}hb="";return}
@@ -441,6 +535,7 @@ function renderTk(){
   $$("#tkList .item").forEach(b=>b.onclick=()=>{if(b.dataset.id===ACT){$("#dTk").close();return}ACT=b.dataset.id;saveTK();location.reload()})}
 $("#tk").onclick=()=>{renderTk();$("#dTk").showModal()};
 $("#tkX").onclick=()=>$("#dTk").close();
+$("#tkOut").onclick=()=>location.reload();
 $("#tkAdd").onclick=()=>{if(TK.length>=20){toast("Maksimal 20 toko");return}
   const n=(prompt("Nama toko baru:")||"").trim().slice(0,40);if(!n)return;
   const id=Date.now().toString(36);TK.push({id,name:n});ACT=id;saveTK();location.reload()};
@@ -453,12 +548,145 @@ $("#tkDel").onclick=async()=>{
   const fin=()=>{TK=TK.filter(t=>t.id!==ACT);ACT=TK[0].id;saveTK();location.reload()};
   const r=indexedDB.deleteDatabase(dbName);r.onsuccess=r.onerror=r.onblocked=fin};
 
+/* ---------- Transaksi, struk, cetak, bagikan ---------- */
+async function saveTrx(items,paid){
+  const total=items.reduce((a,i)=>a+i.price*i.qty,0),n=new Date(),z=v=>String(v).padStart(2,"0");
+  const day=z(n.getDate())+z(n.getMonth()+1)+String(n.getFullYear()).slice(2);
+  let sq=await getM("seq");sq=sq&&sq.day===day?{day,n:sq.n+1}:{day,n:1};await setM("seq",sq);
+  const trx={ts:n.getTime(),no:day+"-"+String(sq.n).padStart(3,"0"),items,total,paid,change:paid-total};
+  trx.id=await rq((await S("t","readwrite")).add(trx));return trx}
+const METH={rawbt:"RawBT",bt:"Bluetooth langsung",usb:"Kabel USB",sys:"Cetak biasa"};
+let RCP={name:"",addr:"",tel:"",foot:"Terima kasih atas kunjungan Anda",w:31,m:"",brand:true},RCPL=false;
+async function loadRcp(){if(RCPL)return;RCPL=true;const r=await getM("rcp");if(r)RCP={...RCP,...r};if(!RCP.name)RCP.name=nm()}
+const asc=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7e]/g,"?");
+const n0=n=>Number(n).toLocaleString("id-ID");
+function wrap(s,w){const o=[];let c="";for(const wd of asc(s).split(/\s+/).filter(Boolean)){let x=wd;while(x.length>w){if(c){o.push(c);c=""}o.push(x.slice(0,w));x=x.slice(w)}
+  if(!c)c=x;else if((c+" "+x).length<=w)c+=" "+x;else{o.push(c);c=x}}if(c)o.push(c);return o}
+function buildLines(t){
+  const W=RCP.w,L=[],sep={t:"-".repeat(W),a:"l"};
+  const two=(l,r,b)=>{l=asc(l);r=asc(r);if(l.length+r.length+1>W)l=l.slice(0,Math.max(0,W-r.length-1));return{t:l+" ".repeat(W-l.length-r.length)+r,a:"l",b}};
+  wrap(RCP.name.toUpperCase(),Math.floor(W/2)).forEach(x=>L.push({t:x,a:"c",b:true,z:true}));
+  if(RCP.addr)wrap(RCP.addr,W).forEach(x=>L.push({t:x,a:"c"}));
+  if(RCP.tel)L.push({t:asc("Telp/WA: "+RCP.tel),a:"c"});
+  L.push(sep);
+  const d=new Date(t.ts),z=v=>String(v).padStart(2,"0");
+  L.push(two("No",t.no));L.push(two("Tgl",`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`));
+  L.push(sep);
+  t.items.forEach(i=>{wrap(i.name,W).forEach(x=>L.push({t:x,a:"l"}));L.push(two(`${i.qty} x ${n0(i.price)}`,n0(i.price*i.qty)))});
+  L.push(sep);
+  L.push(two("TOTAL","Rp "+n0(t.total),true));L.push(two("BAYAR","Rp "+n0(t.paid)));L.push(two("KEMBALI","Rp "+n0(t.change),true));
+  L.push(sep);
+  if(RCP.foot)wrap(RCP.foot,W).forEach(x=>L.push({t:x,a:"c"}));
+  if(RCP.brand)L.push({t:"Ktis - Kasir Praktis",a:"c"});
+  return L}
+const toText=L=>L.map(l=>l.a==="c"?" ".repeat(Math.max(0,Math.floor((RCP.w-l.t.length)/2)))+l.t:l.t).join("\n");
+function toEscPos(L){
+  const o=[0x1B,0x40],enc=s=>{for(const ch of s)o.push(ch.charCodeAt(0))};
+  L.forEach(l=>{o.push(0x1B,0x61,l.a==="c"?1:0,0x1B,0x45,l.b?1:0,0x1D,0x21,l.z?0x11:0);enc(l.t);o.push(0x0A)});
+  o.push(0x1B,0x45,0,0x1D,0x21,0,0x1B,0x61,0,0x1B,0x64,4,0x1D,0x56,0x42,0x00);
+  return new Uint8Array(o)}
+function shareText(t){
+  const ln=t.items.map(i=>`${i.qty}x ${asc(i.name).slice(0,26)}  ${n0(i.price*i.qty)}`);
+  const d=new Date(t.ts).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  return [`*${RCP.name}*`,`Struk ${t.no} · ${d}`,`*TOTAL Rp ${n0(t.total)}*  (bayar ${n0(t.paid)}, kembali ${n0(t.change)})`,"------",...ln,"------",RCP.foot||"Terima kasih"].join("\n")}
+
+const BT_SVC=["000018f0-0000-1000-8000-00805f9b34fb","0000ffe0-0000-1000-8000-00805f9b34fb","0000ff00-0000-1000-8000-00805f9b34fb","0000fff0-0000-1000-8000-00805f9b34fb","0000ffe5-0000-1000-8000-00805f9b34fb","0000fee7-0000-1000-8000-00805f9b34fb","e7810a71-73ae-499d-8c15-faa9aef0c3f2","49535343-fe7d-4ae5-8fa9-9fafd205e455"];
+let btDev=null,btChar=null;
+async function btSend(bytes){
+  if(!navigator.bluetooth)throw new Error("Browser ini tidak mendukung Bluetooth langsung. Pakai cara RawBT atau Cetak biasa.");
+  if(!btChar||!btDev?.gatt?.connected){
+    btDev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SVC});
+    const srv=await btDev.gatt.connect();btChar=null;
+    for(const sv of await srv.getPrimaryServices()){for(const c of await sv.getCharacteristics()){if(c.properties.write||c.properties.writeWithoutResponse){btChar=c;break}}if(btChar)break}
+    if(!btChar)throw new Error("Printer ini tidak menyediakan jalur cetak Bluetooth langsung (kemungkinan jenis Classic). Pakai cara RawBT.")}
+  for(let i=0;i<bytes.length;i+=20){const ch=bytes.slice(i,i+20);
+    btChar.properties.writeWithoutResponse?await btChar.writeValueWithoutResponse(ch):await btChar.writeValue(ch);
+    await new Promise(r=>setTimeout(r,12))}}
+async function usbSend(bytes){
+  if(!navigator.usb)throw new Error("Browser ini tidak mendukung USB langsung. Pakai cara RawBT atau Cetak biasa.");
+  let dev=(await navigator.usb.getDevices())[0];if(!dev)dev=await navigator.usb.requestDevice({filters:[]});
+  await dev.open();if(!dev.configuration)await dev.selectConfiguration(1);
+  let pick=null;
+  for(const itf of dev.configuration.interfaces)for(const al of itf.alternates){const ep=al.endpoints.find(e=>e.direction==="out"&&e.type==="bulk");
+    if(ep&&(!pick||al.interfaceClass===7))pick={n:itf.interfaceNumber,al:al.alternateSetting,ep:ep.endpointNumber}}
+  if(!pick)throw new Error("Perangkat USB ini tidak punya jalur cetak.");
+  await dev.claimInterface(pick.n);if(pick.al)await dev.selectAlternateInterface(pick.n,pick.al);
+  for(let i=0;i<bytes.length;i+=4096)await dev.transferOut(pick.ep,bytes.slice(i,i+4096));
+  try{await dev.releaseInterface(pick.n);await dev.close()}catch{}}
+function rawbt(bytes){let b="";bytes.forEach(x=>b+=String.fromCharCode(x));
+  const fb=encodeURIComponent("https://play.google.com/store/apps/details?id=ru.a402d.rawbtprinter");
+  location.href="intent:base64,"+btoa(b)+"#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;S.browser_fallback_url="+fb+";end;"}
+function sysPrint(L){$("#printArea pre").textContent=toText(L);window.print()}
+async function doPrint(t){
+  await loadRcp();if(!RCP.m){toast("Pilih cara cetak dulu");openRs();return}
+  const L=buildLines(t);
+  try{const m=RCP.m;
+    if(m==="bt")await btSend(toEscPos(L));else if(m==="usb")await usbSend(toEscPos(L));else if(m==="rawbt")rawbt(toEscPos(L));else sysPrint(L);
+    if(m==="bt"||m==="usb")toast("Struk dikirim ke printer")}
+  catch(e){if(e&&(e.name==="NotFoundError"||e.name==="AbortError"))return;
+    alert("Gagal mencetak: "+(e&&e.message||e)+"\n\nCoba ganti Cara cetak di Pengaturan struk & printer (pilihan RawBT paling cocok untuk hampir semua printer).")}}
+const waNum=v=>{let n=String(v||"").replace(/\D/g,"");if(!n)return"";if(n.startsWith("0"))n="62"+n.slice(1);else if(n.startsWith("8"))n="62"+n;return n};
+async function showReceipt(t,fresh){
+  await loadRcp();const d=$("#dTrx"),txt=toText(buildLines(t));
+  d.innerHTML=`<div class="dchg"><div class="mut">${fresh?"Transaksi berhasil ✓":"Struk "+esc(t.no)}</div><div class="chgbig" style="font-size:34px">${rp(t.total)}</div>
+  <pre class="paper">${esc(txt)}</pre>
+  <input id="waNo" inputmode="tel" placeholder="Nomor WA pembeli (opsional)" style="margin-top:12px">
+  <div class="row" style="margin-top:10px"><button class="btn tag" id="rPrint">🖨 Cetak</button><button class="btn alt" id="rShare">📤 Bagikan</button></div>
+  <button class="btn alt" id="rWa" style="width:100%;margin-top:8px">💬 Kirim lewat WhatsApp</button>
+  <button class="btn" id="rDone" style="width:100%;margin-top:8px">Selesai</button>
+  <div class="mut" style="margin-top:10px">Cara cetak: ${esc(METH[RCP.m]||"belum dipilih")} · <a href="#" id="rSet" style="color:inherit">ubah</a></div></div>`;
+  $("#rPrint").onclick=()=>doPrint(t);
+  $("#rShare").onclick=async()=>{const text=shareText(t);
+    if(navigator.share){try{await navigator.share({title:"Struk "+RCP.name,text})}catch{}}
+    else{try{await navigator.clipboard.writeText(text);toast("Struk disalin, tempel ke aplikasi apa saja")}catch{toast("Bagikan tidak didukung browser ini")}}};
+  $("#rWa").onclick=()=>window.open("https://wa.me/"+waNum($("#waNo").value)+"?text="+encodeURIComponent(shareText(t)),"_blank");
+  $("#rDone").onclick=()=>d.close();
+  $("#rSet").onclick=e=>{e.preventDefault();openRs()};
+  if(!d.open)d.showModal()}
+
+const HELP={"":"","rawbt":"Pasang aplikasi RawBT (Play Store), pasangkan printer Bluetooth atau USB di aplikasi itu satu kali. Setelah itu cetak dari sini diteruskan otomatis.","bt":"Hanya untuk printer Bluetooth jenis BLE. Kalau printer tidak muncul atau gagal, pakai RawBT.","usb":"Colok printer ke HP dengan kabel OTG, lalu izinkan akses USB saat diminta.","sys":"Memakai menu cetak bawaan HP. Printer harus sudah terpasang di sistem HP."};
+async function openRs(){await loadRcp();
+  $("#rsName").value=RCP.name;$("#rsAddr").value=RCP.addr;$("#rsTel").value=RCP.tel;$("#rsFoot").value=RCP.foot;
+  $("#rsW").value=String(RCP.w);$("#rsM").value=RCP.m||"";$("#rsBr").checked=!!RCP.brand;$("#rsHelp").textContent=HELP[RCP.m||""];
+  if(!$("#dRs").open)$("#dRs").showModal()}
+const readRs=()=>({name:$("#rsName").value.trim()||nm(),addr:$("#rsAddr").value.trim(),tel:$("#rsTel").value.trim(),foot:$("#rsFoot").value.trim(),w:+$("#rsW").value,m:$("#rsM").value,brand:$("#rsBr").checked});
+$("#rsM").onchange=()=>{$("#rsHelp").textContent=HELP[$("#rsM").value]||""};
+$("#rsBtn").onclick=openRs;$("#rsX").onclick=()=>$("#dRs").close();
+$("#rsSave").onclick=async()=>{RCP=readRs();await setM("rcp",RCP);$("#dRs").close();toast("Pengaturan struk tersimpan")};
+$("#rsTest").onclick=async()=>{const f=readRs();if(!f.m){toast("Pilih cara cetak dulu");return}
+  const old=RCP;RCP=f;const t={ts:Date.now(),no:"TES-001",items:[{name:"Contoh Barang A",price:3500,qty:2},{name:"Contoh Barang B",price:12000,qty:1}],total:19000,paid:20000,change:1000};
+  try{await doPrint(t)}finally{RCP=old}};
+
+/* ---------- Layar awal: pilih & masuk toko ---------- */
+let sel=ACT;
+function gRender(){
+  const t=TK.find(x=>x.id===sel)||TK[0],ini=n=>(n.trim()[0]||"K").toUpperCase();
+  $("#gStore .av").textContent=ini(t.name);$("#gStore .nm").textContent=t.name;
+  $("#gGo").textContent="Masuk ke "+t.name+" →";
+  $("#gList").innerHTML=TK.map(x=>`<button class="g-it${x.id===sel?" on":""}" data-id="${esc(x.id)}"><span class="av">${esc(ini(x.name))}</span><span class="nm">${esc(x.name)}</span>${x.id===sel?"<span>✓</span>":""}</button>`).join("");
+  $$("#gList .g-it").forEach(b=>b.onclick=()=>{sel=b.dataset.id;$("#gList").hidden=true;gRender()})}
+function hideGate(){entered=true;const g=$("#gate");g.classList.add("out");setTimeout(()=>g.remove(),500);backupBanner();if(tab==="scan")startCam()}
+async function enterStore(){
+  const pin=await getM("pin");
+  if(pin){let ok=false;
+    for(let i=0;i<3&&!ok;i++){const v=await askPin("PIN toko "+nm());if(v===null)return false;
+      if(await sha(pin.salt+v)===pin.hash)ok=true;else toast("PIN salah")}
+    if(!ok)return false;unlockedUntil=Date.now()+5*60e3}
+  hideGate();return true}
+const reopenAs=id=>{ACT=id;saveTK();try{sessionStorage.setItem("ch_go",id)}catch{}location.reload()};
+$("#gStore").onclick=()=>{$("#gList").hidden=!$("#gList").hidden};
+$("#gGo").onclick=async()=>{if(sel!==ACT)return reopenAs(sel);await enterStore()};
+$("#gNew").onclick=()=>{if(TK.length>=20){toast("Maksimal 20 toko");return}
+  const n=(prompt("Nama toko baru:")||"").trim().slice(0,40);if(!n)return;
+  const id=Date.now().toString(36);TK.push({id,name:n});reopenAs(id)};
+
 /* ---------- Mulai ---------- */
 (async()=>{
   showTk();try{await navigator.storage?.persist?.()}catch{}
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
   if(ACT==="default"&&!(await getM("seeded"))&&!(await allP()).length){await seed();await setM("seeded",1)}
-  cart=(await getM("cart"))||[];backupBanner();startCam();
+  cart=(await getM("cart"))||[];gRender();let go=null;try{go=sessionStorage.getItem("ch_go");sessionStorage.removeItem("ch_go")}catch{}
+  if(go===ACT)await enterStore();
 })();
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if(tab==="scan")startCam()});
 </script>
