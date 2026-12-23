@@ -62,8 +62,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 #gate{position:fixed;inset:0;z-index:60;overflow-y:auto;color:#fff;background:radial-gradient(900px 520px at 50% -8%,#2c4392 0%,rgba(44,67,146,0) 62%),radial-gradient(700px 480px at 105% 105%,rgba(255,190,0,.16),rgba(255,190,0,0) 60%),linear-gradient(180deg,#0f1a3e,#060c20);transition:opacity .45s,transform .45s}
 #gate.out{opacity:0;transform:scale(1.03);pointer-events:none}
-.g-bars{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px,rgba(255,255,255,.04) 9px 10px,transparent 10px 24px);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 65%);mask-image:linear-gradient(180deg,#000 0,transparent 65%);animation:drift 24s linear infinite}
-@keyframes drift{to{background-position:240px 0}}
 .g-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;text-align:center}
 .g-logo{width:132px;height:132px;filter:drop-shadow(0 18px 40px rgba(255,184,0,.28));animation:pop .8s cubic-bezier(.2,.9,.25,1.1) both}
 .g-logo svg{width:100%;height:100%;display:block}
@@ -86,19 +84,25 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .av{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe45c,#ffaa00);color:#14213d;font:800 18px system-ui}
 #gate .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-go{position:relative;overflow:hidden;width:100%;margin-top:12px;height:58px;border:0;border-radius:16px;font:800 18px system-ui;color:#14213d;background:linear-gradient(135deg,#ffe45c,#ffb000);box-shadow:0 10px 30px rgba(255,176,0,.35)}
-.g-go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.2s 2.2s infinite}
-@keyframes shine{to{left:130%}}
 .g-new{width:100%;margin-top:6px;padding:12px;border:0;background:none;color:rgba(255,255,255,.75);font:600 15px system-ui}
 .g-foot{margin-top:18px;font:500 12px system-ui;color:rgba(255,255,255,.45);animation:up .8s 1.7s both}
 @media (prefers-reduced-motion:reduce){#gate,#gate *{animation:none!important;transition:none!important}}
 .paper{background:#fff;color:#111;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:12px;border-radius:8px;white-space:pre;overflow:auto;max-height:28vh;text-align:left;margin:10px auto 0;width:fit-content;max-width:100%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000;background:#fff}#printArea pre{font:12px/1.3 monospace;margin:0;white-space:pre}@page{margin:2mm}}
+.g-l{display:block;margin:12px 0 6px;font:600 13px system-ui;color:rgba(255,255,255,.7)}
+.g-in{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:16px system-ui}
+.g-in::placeholder{color:rgba(255,255,255,.4)}
+.g-in:focus{outline:2px solid #ffd400;outline-offset:1px}
+.g-ck{display:flex;gap:10px;align-items:center;margin:14px 0 2px;font:500 14px system-ui;color:rgba(255,255,255,.8)}
+.g-ck input{width:20px;height:20px;padding:0;accent-color:#ffb000;flex:none}
+#gate.static,#gate.static *{animation:none!important;transition:none!important}
+.brand svg{height:44px;width:auto;color:var(--ink);display:block}
+.brand svg.blogo{width:42px;height:42px;flex:none}
 </style>
 </head>
 <body>
 <div id="gate">
-<div class="g-bars"></div>
 <div class="g-wrap">
   <div class="g-logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24397a"/><stop offset="1" stop-color="#0a1230"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="396"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffaa00"/></linearGradient><clipPath id="g3"><rect x="0" y="116" width="512" height="280"/></clipPath></defs>
   <rect width="512" height="512" rx="116" fill="url(#g1)"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
@@ -109,17 +113,27 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="g-tag">Kasir Praktis</div>
   <div class="g-sub">Solusi kasir praktis untuk usaha anda.</div>
   <div class="g-card">
+    <div id="gEnter">
     <div class="g-lab">Toko kamu</div>
     <button class="g-store" id="gStore"><span class="av"></span><span class="nm"></span><span style="opacity:.6">▾</span></button>
     <div id="gList" hidden></div>
     <button class="g-go" id="gGo">Masuk ke Toko →</button>
     <button class="g-new" id="gNew">+ Daftarkan toko baru</button>
+    </div>
+    <div id="gReg" hidden>
+      <div class="g-lab" id="gRt">Daftarkan toko kamu</div>
+      <label class="g-l" for="gRn">Nama toko</label><input class="g-in" id="gRn" maxlength="40" autocomplete="organization" placeholder="Nama toko">
+      <label class="g-l" for="gRc">Nomor telepon atau email</label><input class="g-in" id="gRc" maxlength="60" autocomplete="off" placeholder="08xx... atau nama@email.com">
+      <label class="g-ck"><input type="checkbox" id="gRx"><span>Muat produk contoh untuk mencoba</span></label>
+      <button class="g-go" id="gRgo">Daftarkan &amp; Masuk →</button>
+      <button class="g-new" id="gRback" hidden>← Kembali</button>
+    </div>
   </div>
-  <div class="g-foot">🔒 Data tersimpan aman di perangkat ini · v1.4</div>
+  <div class="g-foot">🔒 Data tersimpan aman di perangkat ini · v1.5</div>
 </div>
 </div>
 <main>
-<div class="brand"><img src="/icon.svg" alt="" width="38" height="38"><div><b>Ktis</b><span>Kasir Praktis</span></div></div>
+<div class="brand"><svg class="blogo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24397a"/><stop offset="1" stop-color="#0a1230"/></linearGradient><linearGradient id="h2" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="396"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffaa00"/></linearGradient><clipPath id="h3"><rect x="0" y="116" width="512" height="280"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#h1)"/><g clip-path="url(#h3)" stroke="url(#h2)" stroke-width="46" fill="none"><path d="M230 256 L403 62"/><path d="M230 256 L403 450"/></g><g fill="#fff"><rect x="120" y="116" width="44" height="280" rx="5"/><rect x="178" y="116" width="16" height="280" rx="4"/><rect x="208" y="116" width="44" height="280" rx="5"/></g></svg><svg viewBox="0 0 366 236" role="img" aria-label="Ktis - Kasir Praktis"><path d="M89.11 150.0 44.27 91.1V150.0H11.78V16.620000000000005H44.27V75.14L88.73 16.620000000000005H126.92L75.24 81.98L128.82 150.0ZM201.3 122.45V150.0H184.77Q167.10000000000002 150.0 157.22000000000003 141.35500000000002Q147.34 132.71 147.34 113.14V70.96H134.42000000000002V43.980000000000004H147.34V18.139999999999986H179.83V43.980000000000004H201.11V70.96H179.83V113.52Q179.83 118.27 182.11 120.36Q184.39000000000001 122.45 189.71 122.45ZM214.31 15.47999999999999Q214.31 7.8799999999999955 219.725 2.844999999999999Q225.14 -2.1899999999999977 233.69 -2.1899999999999977Q242.05 -2.1899999999999977 247.465 2.844999999999999Q252.88 7.8799999999999955 252.88 15.47999999999999Q252.88 22.89 247.465 27.924999999999997Q242.05 32.959999999999994 233.69 32.959999999999994Q225.14 32.959999999999994 219.725 27.924999999999997Q214.31 22.89 214.31 15.47999999999999ZM249.84 43.980000000000004V150.0H217.35V43.980000000000004ZM265.7 115.22999999999999H297.81Q298.38 120.74 302.94 124.16Q307.5 127.58 314.15 127.58Q320.23 127.58 323.555 125.205Q326.88 122.83 326.88 119.03Q326.88 114.47 322.13 112.285Q317.38 110.1 306.74 107.44Q295.34000000000003 104.78 287.74 101.83500000000001Q280.14 98.89 274.63 92.525Q269.12 86.16 269.12 75.33Q269.12 66.21 274.155 58.705Q279.19 51.2 288.975 46.83Q298.76 42.459999999999994 312.25 42.459999999999994Q332.2 42.459999999999994 343.695 52.339999999999996Q355.19 62.22 356.9 78.56H326.88Q326.12 73.05 322.03499999999997 69.82Q317.95 66.59 311.3 66.59Q305.6 66.59 302.56 68.775Q299.52 70.96 299.52 74.76Q299.52 79.32 304.365 81.6Q309.21000000000004 83.88 319.47 86.16Q331.25 89.2 338.65999999999997 92.14500000000001Q346.07 95.09 351.67499999999995 101.64500000000001Q357.28 108.2 357.47 119.22Q357.47 128.53 352.245 135.845Q347.02 143.16 337.235 147.34Q327.45 151.52 314.53000000000003 151.52Q300.66 151.52 289.83000000000004 146.77Q279.0 142.02 272.73 133.755Q266.46 125.49 265.7 115.22999999999999Z" fill="currentColor"/><path d="M28.732 218.0 14.206 201.206V218.0H8.05V180.47H14.206V197.588L28.786 180.47H36.508L20.2 199.262L36.778 218.0ZM56.22 187.76Q59.730000000000004 187.76 62.349000000000004 189.137Q64.968 190.514 66.534 192.566V188.246H72.744V218.0H66.534V213.572Q64.968 215.678 62.268 217.082Q59.568 218.486 56.112 218.486Q52.278000000000006 218.486 49.092000000000006 216.515Q45.906000000000006 214.544 44.043000000000006 211.007Q42.18 207.47 42.18 202.988Q42.18 198.506 44.043000000000006 195.05Q45.906000000000006 191.594 49.119 189.677Q52.332 187.76 56.22 187.76ZM57.516000000000005 193.106Q55.14 193.106 53.088 194.267Q51.036 195.428 49.767 197.66899999999998Q48.498000000000005 199.91 48.498000000000005 202.988Q48.498000000000005 206.066 49.767 208.388Q51.036 210.71 53.115 211.925Q55.194 213.14 57.516000000000005 213.14Q59.892 213.14 61.944 211.952Q63.996 210.764 65.265 208.469Q66.534 206.174 66.534 203.096Q66.534 200.018 65.265 197.75Q63.996 195.482 61.944 194.29399999999998Q59.892 193.106 57.516000000000005 193.106ZM81.22400000000002 208.874H87.596Q87.75800000000001 210.764 89.405 212.03300000000002Q91.052 213.302 93.53600000000002 213.302Q96.12800000000001 213.302 97.55900000000001 212.303Q98.99000000000001 211.304 98.99000000000001 209.738Q98.99000000000001 208.064 97.39700000000002 207.254Q95.80400000000002 206.444 92.34800000000001 205.472Q89.00000000000001 204.554 86.894 203.69Q84.78800000000001 202.826 83.24900000000001 201.04399999999998Q81.71000000000001 199.262 81.71000000000001 196.346Q81.71000000000001 193.97 83.114 191.999Q84.51800000000001 190.028 87.13700000000001 188.894Q89.75600000000001 187.76 93.15800000000002 187.76Q98.23400000000001 187.76 101.33900000000001 190.325Q104.44400000000002 192.89 104.66000000000001 197.318H98.50400000000002Q98.34200000000001 195.32 96.88400000000001 194.132Q95.42600000000002 192.944 92.94200000000001 192.944Q90.51200000000001 192.944 89.21600000000001 193.862Q87.92000000000002 194.78 87.92000000000002 196.292Q87.92000000000002 197.48 88.78400000000002 198.29Q89.64800000000001 199.1 90.89000000000001 199.559Q92.132 200.018 94.56200000000001 200.72Q97.802 201.584 99.881 202.475Q101.96000000000001 203.36599999999999 103.47200000000001 205.094Q104.98400000000001 206.822 105.03800000000001 209.684Q105.03800000000001 212.222 103.63400000000001 214.22Q102.23000000000002 216.218 99.66500000000002 217.35199999999998Q97.10000000000001 218.486 93.644 218.486Q90.13400000000001 218.486 87.35300000000001 217.21699999999998Q84.57200000000002 215.948 82.95200000000001 213.76100000000002Q81.33200000000001 211.574 81.22400000000002 208.874ZM112.87 180.362Q112.87 178.688 114.004 177.554Q115.138 176.42000000000002 116.81200000000001 176.42000000000002Q118.43200000000002 176.42000000000002 119.56600000000002 177.554Q120.70000000000002 178.688 120.70000000000002 180.362Q120.70000000000002 182.036 119.56600000000002 183.17000000000002Q118.43200000000002 184.304 116.81200000000001 184.304Q115.138 184.304 114.004 183.17000000000002Q112.87 182.036 112.87 180.362ZM119.83600000000001 188.246V218.0H113.68V188.246ZM145.002 187.76V194.132H143.436Q139.818 194.132 137.955 195.96800000000002Q136.092 197.804 136.092 202.34V218.0H129.936V188.246H136.092V192.566Q137.442 190.298 139.683 189.029Q141.924 187.76 145.002 187.76ZM181.672 202.772H174.868V218.0H168.71200000000002V180.47H181.672Q185.99200000000002 180.47 188.989 181.95499999999998Q191.986 183.44 193.471 185.978Q194.95600000000002 188.516 194.95600000000002 191.648Q194.95600000000002 194.51 193.606 197.048Q192.256 199.586 189.286 201.179Q186.316 202.772 181.672 202.772ZM188.638 191.648Q188.638 185.492 181.672 185.492H174.868V197.75H181.672Q185.18200000000002 197.75 186.91000000000003 196.15699999999998Q188.638 194.564 188.638 191.648ZM217.90800000000002 187.76V194.132H216.342Q212.724 194.132 210.861 195.96800000000002Q208.998 197.804 208.998 202.34V218.0H202.842V188.246H208.998V192.566Q210.348 190.298 212.589 189.029Q214.83 187.76 217.90800000000002 187.76ZM237.566 187.76Q241.076 187.76 243.695 189.137Q246.314 190.514 247.88 192.566V188.246H254.08999999999997V218.0H247.88V213.572Q246.314 215.678 243.61399999999998 217.082Q240.914 218.486 237.458 218.486Q233.624 218.486 230.438 216.515Q227.25199999999998 214.544 225.38899999999998 211.007Q223.52599999999998 207.47 223.52599999999998 202.988Q223.52599999999998 198.506 225.38899999999998 195.05Q227.25199999999998 191.594 230.46499999999997 189.677Q233.678 187.76 237.566 187.76ZM238.862 193.106Q236.486 193.106 234.434 194.267Q232.382 195.428 231.113 197.66899999999998Q229.844 199.91 229.844 202.988Q229.844 206.066 231.113 208.388Q232.382 210.71 234.461 211.925Q236.54 213.14 238.862 213.14Q241.238 213.14 243.29 211.952Q245.34199999999998 210.764 246.611 208.469Q247.88 206.174 247.88 203.096Q247.88 200.018 246.611 197.75Q245.34199999999998 195.482 243.29 194.29399999999998Q241.238 193.106 238.862 193.106ZM275.962 203.15 289.678 218.0H281.36199999999997L270.346 205.202V218.0H264.19V178.04H270.346V201.26L281.14599999999996 188.246H289.678ZM303.288 193.268V209.738Q303.288 211.412 304.071 212.14100000000002Q304.854 212.87 306.74399999999997 212.87H310.524V218.0H305.664Q301.506 218.0 299.292 216.05599999999998Q297.078 214.112 297.078 209.738V193.268H293.568V188.246H297.078V180.848H303.288V188.246H310.524V193.268ZM317.384 180.362Q317.384 178.688 318.51800000000003 177.554Q319.652 176.42000000000002 321.326 176.42000000000002Q322.946 176.42000000000002 324.08000000000004 177.554Q325.214 178.688 325.214 180.362Q325.214 182.036 324.08000000000004 183.17000000000002Q322.946 184.304 321.326 184.304Q319.652 184.304 318.51800000000003 183.17000000000002Q317.384 182.036 317.384 180.362ZM324.35 188.246V218.0H318.194V188.246ZM332.83 208.874H339.202Q339.364 210.764 341.01099999999997 212.03300000000002Q342.65799999999996 213.302 345.142 213.302Q347.734 213.302 349.16499999999996 212.303Q350.596 211.304 350.596 209.738Q350.596 208.064 349.003 207.254Q347.40999999999997 206.444 343.95399999999995 205.472Q340.606 204.554 338.5 203.69Q336.394 202.826 334.855 201.04399999999998Q333.316 199.262 333.316 196.346Q333.316 193.97 334.71999999999997 191.999Q336.12399999999997 190.028 338.74299999999994 188.894Q341.36199999999997 187.76 344.76399999999995 187.76Q349.84 187.76 352.94499999999994 190.325Q356.04999999999995 192.89 356.26599999999996 197.318H350.10999999999996Q349.948 195.32 348.49 194.132Q347.032 192.944 344.548 192.944Q342.118 192.944 340.822 193.862Q339.52599999999995 194.78 339.52599999999995 196.292Q339.52599999999995 197.48 340.39 198.29Q341.25399999999996 199.1 342.496 199.559Q343.738 200.018 346.168 200.72Q349.40799999999996 201.584 351.48699999999997 202.475Q353.566 203.36599999999999 355.078 205.094Q356.59 206.822 356.644 209.684Q356.644 212.222 355.24 214.22Q353.83599999999996 216.218 351.27099999999996 217.35199999999998Q348.70599999999996 218.486 345.25 218.486Q341.73999999999995 218.486 338.95899999999995 217.21699999999998Q336.178 215.948 334.558 213.76100000000002Q332.938 211.574 332.83 208.874Z" fill="currentColor" fill-opacity=".62"/></svg></div>
 <button class="btn alt" id="tk" style="width:100%;margin-bottom:8px;text-align:left"></button>
 <div id="warn"></div>
 <section id="s-scan" class="on">
@@ -227,10 +241,11 @@ const toast=(m)=>{const d=document.createElement("div");d.textContent=m;d.style.
 let entered=false;
 let TK=null,ACT=null;
 try{TK=JSON.parse(localStorage.getItem("ch_tokos"));ACT=localStorage.getItem("ch_active")}catch{}
-if(!Array.isArray(TK)||!TK.length)TK=[{id:"default",name:"Toko Saya"}];
+const FIRST=!Array.isArray(TK)||!TK.length;
+if(FIRST)TK=[{id:"default",name:"Toko Saya"}];
 if(!TK.some(t=>t.id===ACT))ACT=TK[0].id;
 const saveTK=()=>{try{localStorage.setItem("ch_tokos",JSON.stringify(TK));localStorage.setItem("ch_active",ACT)}catch{}};
-saveTK();
+if(!FIRST){saveTK();document.getElementById("gate").classList.add("static")}else{$("#gEnter").hidden=true;$("#gReg").hidden=false}
 const dbName=ACT==="default"?"cekharga":"cekharga-"+ACT;
 const dbp=new Promise((res,rej)=>{const r=indexedDB.open(dbName,2);
   r.onupgradeneeded=()=>{const d=r.result;
@@ -398,10 +413,19 @@ async function renderList(){
 $("#q").oninput=renderList;
 let rmode="h";
 $$("#rseg button").forEach(b=>b.onclick=()=>{rmode=b.dataset.r;renderGH()});
+async function delTrx(ids){const d=await dbp,tx=d.transaction("t","readwrite");ids.forEach(id=>tx.objectStore("t").delete(id));await new Promise(r=>tx.oncomplete=r)}
 async function renderTrx(){
-  const a=(await allT()).sort((x,y)=>y.ts-x.ts).slice(0,100);
-  $("#th").innerHTML=a.length?a.map(t=>`<button class="item" data-i="${t.id}"><div class="t"><b>${esc(t.no)}</b><span class="mut">${new Date(t.ts).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} • ${t.items.reduce((n,i)=>n+i.qty,0)} barang</span></div><b class="pr">${rp(t.total)}</b></button>`).join(""):`<p class="mut">Belum ada transaksi. Struk tersimpan setelah transaksi diselesaikan di mode Hitung belanja.</p>`;
-  $$("#th .item").forEach(b=>b.onclick=async()=>{const t=a.find(x=>x.id===+b.dataset.i);if(t)showReceipt(t,false)})}
+  const all=(await allT()).sort((x,y)=>y.ts-x.ts),a=all.slice(0,100),kb=Math.max(1,Math.round(JSON.stringify(all).length/1024));
+  $("#th").innerHTML=`<div class="mut" style="margin-bottom:8px">${all.length} transaksi • ±${kb} KB</div>
+  <div class="row" style="margin-bottom:10px"><button class="btn alt" id="tOld">Hapus yang &gt; 30 hari</button><button class="btn alt" id="tAll" style="color:var(--up)">Hapus semua</button></div>`
+  +(a.length?a.map(t=>`<button class="item" data-i="${t.id}"><div class="t"><b>${esc(t.no)}</b><span class="mut">${new Date(t.ts).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} • ${t.items.reduce((n,i)=>n+i.qty,0)} barang</span></div><b class="pr">${rp(t.total)}</b></button>`).join(""):`<p class="mut">Belum ada transaksi. Struk tersimpan setelah transaksi diselesaikan di mode Hitung belanja.</p>`);
+  $$("#th .item").forEach(b=>b.onclick=()=>{const t=a.find(x=>x.id===+b.dataset.i);if(t)showReceipt(t,false)});
+  $("#tOld").onclick=async()=>{const old=all.filter(t=>t.ts<Date.now()-30*864e5);if(!old.length){toast("Tidak ada transaksi lebih dari 30 hari");return}
+    if(!(await auth()))return;if(!confirm(`Hapus ${old.length} transaksi yang lebih dari 30 hari? Tidak bisa dikembalikan. Disarankan backup dulu.`))return;
+    await delTrx(old.map(t=>t.id));toast("Transaksi lama dihapus");renderTrx()};
+  $("#tAll").onclick=async()=>{if(!all.length)return;if(!(await auth()))return;
+    if(prompt(`Hapus SEMUA ${all.length} transaksi? Ketik HAPUS untuk lanjut.`)!=="HAPUS")return;
+    await delTrx(all.map(t=>t.id));toast("Semua transaksi dihapus");renderTrx()}}
 async function renderGH(){
   $("#gh").hidden=rmode!=="h";$("#th").hidden=rmode!=="t";$$("#rseg button").forEach(b=>b.classList.toggle("on",b.dataset.r===rmode));
   if(rmode==="t")return renderTrx();
@@ -537,8 +561,7 @@ $("#tk").onclick=()=>{renderTk();$("#dTk").showModal()};
 $("#tkX").onclick=()=>$("#dTk").close();
 $("#tkOut").onclick=()=>location.reload();
 $("#tkAdd").onclick=()=>{if(TK.length>=20){toast("Maksimal 20 toko");return}
-  const n=(prompt("Nama toko baru:")||"").trim().slice(0,40);if(!n)return;
-  const id=Date.now().toString(36);TK.push({id,name:n});ACT=id;saveTK();location.reload()};
+  try{sessionStorage.setItem("ch_reg","1")}catch{}location.reload()};
 $("#tkRen").onclick=async()=>{if(!(await auth()))return;const n=(prompt("Nama toko:",nm())||"").trim().slice(0,40);if(!n)return;TK.find(t=>t.id===ACT).name=n;saveTK();showTk();renderTk()};
 $("#tkDel").onclick=async()=>{
   if(TK.length<2){toast("Minimal harus ada 1 toko");return}
@@ -557,7 +580,7 @@ async function saveTrx(items,paid){
   trx.id=await rq((await S("t","readwrite")).add(trx));return trx}
 const METH={rawbt:"RawBT",bt:"Bluetooth langsung",usb:"Kabel USB",sys:"Cetak biasa"};
 let RCP={name:"",addr:"",tel:"",foot:"Terima kasih atas kunjungan Anda",w:31,m:"",brand:true},RCPL=false;
-async function loadRcp(){if(RCPL)return;RCPL=true;const r=await getM("rcp");if(r)RCP={...RCP,...r};if(!RCP.name)RCP.name=nm()}
+async function loadRcp(){if(RCPL)return;RCPL=true;const r=await getM("rcp");if(r)RCP={...RCP,...r};if(!RCP.name)RCP.name=nm();if(!RCP.tel){const c=TK.find(x=>x.id===ACT)?.contact;if(c&&!c.includes("@"))RCP.tel=c}}
 const asc=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7e]/g,"?");
 const n0=n=>Number(n).toLocaleString("id-ID");
 function wrap(s,w){const o=[];let c="";for(const wd of asc(s).split(/\s+/).filter(Boolean)){let x=wd;while(x.length>w){if(c){o.push(c);c=""}o.push(x.slice(0,w));x=x.slice(w)}
@@ -625,21 +648,20 @@ async function doPrint(t){
     if(m==="bt"||m==="usb")toast("Struk dikirim ke printer")}
   catch(e){if(e&&(e.name==="NotFoundError"||e.name==="AbortError"))return;
     alert("Gagal mencetak: "+(e&&e.message||e)+"\n\nCoba ganti Cara cetak di Pengaturan struk & printer (pilihan RawBT paling cocok untuk hampir semua printer).")}}
-const waNum=v=>{let n=String(v||"").replace(/\D/g,"");if(!n)return"";if(n.startsWith("0"))n="62"+n.slice(1);else if(n.startsWith("8"))n="62"+n;return n};
 async function showReceipt(t,fresh){
   await loadRcp();const d=$("#dTrx"),txt=toText(buildLines(t));
   d.innerHTML=`<div class="dchg"><div class="mut">${fresh?"Transaksi berhasil ✓":"Struk "+esc(t.no)}</div><div class="chgbig" style="font-size:34px">${rp(t.total)}</div>
   <pre class="paper">${esc(txt)}</pre>
-  <input id="waNo" inputmode="tel" placeholder="Nomor WA pembeli (opsional)" style="margin-top:12px">
-  <div class="row" style="margin-top:10px"><button class="btn tag" id="rPrint">🖨 Cetak</button><button class="btn alt" id="rShare">📤 Bagikan</button></div>
-  <button class="btn alt" id="rWa" style="width:100%;margin-top:8px">💬 Kirim lewat WhatsApp</button>
+  <div class="row" style="margin-top:12px"><button class="btn tag" id="rPrint">🖨 Cetak</button><button class="btn alt" id="rShare">📤 Bagikan</button></div>
   <button class="btn" id="rDone" style="width:100%;margin-top:8px">Selesai</button>
+  <button class="btn alt" id="rDel" style="width:100%;margin-top:8px;color:var(--up)">🗑 Hapus transaksi ini</button>
   <div class="mut" style="margin-top:10px">Cara cetak: ${esc(METH[RCP.m]||"belum dipilih")} · <a href="#" id="rSet" style="color:inherit">ubah</a></div></div>`;
   $("#rPrint").onclick=()=>doPrint(t);
   $("#rShare").onclick=async()=>{const text=shareText(t);
     if(navigator.share){try{await navigator.share({title:"Struk "+RCP.name,text})}catch{}}
     else{try{await navigator.clipboard.writeText(text);toast("Struk disalin, tempel ke aplikasi apa saja")}catch{toast("Bagikan tidak didukung browser ini")}}};
-  $("#rWa").onclick=()=>window.open("https://wa.me/"+waNum($("#waNo").value)+"?text="+encodeURIComponent(shareText(t)),"_blank");
+  $("#rDel").onclick=async()=>{if(!(await auth()))return;if(!confirm("Hapus transaksi "+t.no+"? Tidak bisa dikembalikan."))return;
+    await delTrx([t.id]);d.close();toast("Transaksi dihapus");if(tab==="riw"&&rmode==="t")renderTrx()};
   $("#rDone").onclick=()=>d.close();
   $("#rSet").onclick=e=>{e.preventDefault();openRs()};
   if(!d.open)d.showModal()}
@@ -676,17 +698,29 @@ async function enterStore(){
 const reopenAs=id=>{ACT=id;saveTK();try{sessionStorage.setItem("ch_go",id)}catch{}location.reload()};
 $("#gStore").onclick=()=>{$("#gList").hidden=!$("#gList").hidden};
 $("#gGo").onclick=async()=>{if(sel!==ACT)return reopenAs(sel);await enterStore()};
-$("#gNew").onclick=()=>{if(TK.length>=20){toast("Maksimal 20 toko");return}
-  const n=(prompt("Nama toko baru:")||"").trim().slice(0,40);if(!n)return;
-  const id=Date.now().toString(36);TK.push({id,name:n});reopenAs(id)};
+let registered=!FIRST;
+function showReg(first){$("#gEnter").hidden=true;$("#gReg").hidden=false;$("#gRback").hidden=first;$("#gRt").textContent=first?"Daftarkan toko kamu":"Daftarkan toko baru"}
+$("#gNew").onclick=()=>{if(TK.length>=20){toast("Maksimal 20 toko");return}showReg(false)};
+$("#gRback").onclick=()=>{$("#gReg").hidden=true;$("#gEnter").hidden=false};
+$("#gRgo").onclick=async()=>{
+  const name=$("#gRn").value.trim().slice(0,40),raw=$("#gRc").value.trim();
+  if(!name){toast("Isi nama toko");return}
+  let contact="";
+  if(raw){if(/^\S+@\S+\.\S+$/.test(raw))contact=raw.toLowerCase();else if(raw.replace(/\D/g,"").length>=8)contact=raw.replace(/[^\d+]/g,"");else{toast("Isi nomor telepon atau email yang benar");return}}
+  const demo=$("#gRx").checked;
+  if(!registered){TK[0].name=name;TK[0].contact=contact;saveTK();registered=true;sel=ACT;
+    if(demo)await seed();
+    $("#gReg").hidden=true;$("#gEnter").hidden=false;gRender();await enterStore()}
+  else{const id=Date.now().toString(36);TK.push({id,name,contact});if(demo){try{sessionStorage.setItem("ch_seed","1")}catch{}}reopenAs(id)}};
 
 /* ---------- Mulai ---------- */
 (async()=>{
   showTk();try{await navigator.storage?.persist?.()}catch{}
   if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
-  if(ACT==="default"&&!(await getM("seeded"))&&!(await allP()).length){await seed();await setM("seeded",1)}
+  try{if(sessionStorage.getItem("ch_seed")){sessionStorage.removeItem("ch_seed");await seed()}}catch{}
   cart=(await getM("cart"))||[];gRender();let go=null;try{go=sessionStorage.getItem("ch_go");sessionStorage.removeItem("ch_go")}catch{}
-  if(go===ACT)await enterStore();
+  let wantReg=false;try{wantReg=!!sessionStorage.getItem("ch_reg");sessionStorage.removeItem("ch_reg")}catch{}
+  if(FIRST)showReg(true);else if(wantReg)showReg(false);else if(go===ACT)await enterStore();
 })();
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if(tab==="scan")startCam()});
 </script>
