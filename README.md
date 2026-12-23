@@ -33,6 +33,7 @@ Data contoh dimuat otomatis di pembukaan pertama (kode 8991234500011 s/d ...073)
 - "Keluar ke layar awal" tersedia di tombol toko (🏪) pada bagian atas.
 
 ## Struk & cetak (v1.4)
-- Setelah "Sudah diberikan", transaksi tersimpan (tab Riwayat -> Transaksi) dan muncul struk: Cetak, Bagikan (aplikasi apa saja), Kirim lewat WhatsApp.
+- Setelah "Sudah diberikan", transaksi tersimpan (tab Riwayat -> Transaksi) dan muncul struk: Cetak, Bagikan (aplikasi apa saja).
+- Setiap transaksi yang berhasil bisa di hapus agar penyimpanan tidak penuh.
 - Atur nama usaha, alamat, kertas 58/80 mm, dan cara cetak di Backup -> Pengaturan struk & printer.
 - Cara cetak: RawBT (disarankan untuk hampir semua printer Bluetooth/USB), Bluetooth langsung (BLE), USB langsung (OTG), atau Cetak biasa.
